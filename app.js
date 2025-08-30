@@ -1,229 +1,138 @@
-// Nightly Mindful Wellness App JavaScript
+// Bedtime Wellness App JavaScript
 
-// Application data
-const appData = {
-  "quotes": [
-    {
-      "text": "Sleep is the best meditation. Lay your head down and let go.",
-      "author": "Unknown"
-    },
-    {
-      "text": "The night whispers a lullaby, and the stars dance to its tune.",
-      "author": "Unknown" 
-    },
-    {
-      "text": "May your dreams be sweet, your worries be few, and your sleep peaceful.",
-      "author": "Unknown"
-    },
-    {
-      "text": "As the night blankets the world, let your worries fade and your dreams take flight.",
-      "author": "Unknown"
-    },
-    {
-      "text": "In this silent night, let peace flow through your mind and lull you into gentle dreams.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Send your worries to the moon and let the night's silence inspire.",
-      "author": "Unknown"
-    },
-    {
-      "text": "The stars are proof that the darkest times can produce light.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Let the night take you in its arms and rock your troubled thoughts to sleep.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Dreams are whispers from your soul. Listen closely.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Inhale the peace, exhale the stress, and let the night guide your rest.",
-      "author": "Unknown"
-    },
-    {
-      "text": "The universe sings your lullaby tonight. Listen to its melody.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Every night is a silent page for your dreams to write their stories.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Sleep is nature's way of saying, 'Let's dream of all that can be.'",
-      "author": "Unknown"
-    },
-    {
-      "text": "Close your eyes to the world and open your heart to the universe.",
-      "author": "Unknown"
-    },
-    {
-      "text": "The night considers no perfection other than the peace of sleep.",
-      "author": "Unknown"
-    },
-    {
-      "text": "Rest and be thankful!",
-      "author": "William Wordsworth"
-    },
-    {
-      "text": "Sleep is the balm for hurt minds, nature's great second course.",
-      "author": "William Shakespeare"
-    },
-    {
-      "text": "Each night, when I go to sleep, I die. And the next morning, when I wake up, I am reborn.",
-      "author": "Mahatma Gandhi"
-    },
-    {
-      "text": "As important as it is to have a plan for doing work, it is perhaps more important to have a plan for rest, relaxation, self-care, and sleep.",
-      "author": "Akiroq Brost"
-    },
-    {
-      "text": "Rest and self-care are so important. When you take time to replenish your spirit, it allows you to serve from the overflow.",
-      "author": "Eleanor Brownn"
-    }
-  ],
-  "journalPrompts": [
-    "What color would you paint today if it were a canvas? Write about why this color represents your day.",
-    "Describe a moment today when you felt completely present. What made that moment special?",
-    "If today had a soundtrack, what would be the opening song and the closing song? Why?",
-    "Write about something you noticed for the first time today - a detail, feeling, or insight.",
-    "What conversation from today is still echoing in your mind? What made it meaningful?",
-    "If you could bottle one feeling from today to save for later, what would it be?",
-    "Describe today using only sensory details - what you saw, heard, felt, smelled, or tasted.",
-    "What would your future self want to remember about this ordinary Tuesday/Wednesday/etc.?",
-    "Write about a moment when you surprised yourself today - big or small.",
-    "What did your inner voice whisper to you today that you almost missed?",
-    "If today were a chapter in your life story, what would the chapter title be?",
-    "Describe a texture, sound, or scent from today that brought you comfort.",
-    "What small act of kindness did you witness or experience today?",
-    "Write about a moment when you felt most like yourself today.",
-    "What would you tell someone who had the exact same day as you?",
-    "Describe the energy you brought into your interactions today. How did it feel?",
-    "What made you pause or slow down today, even for just a moment?",
-    "Write about something you're curious about after today's experiences.",
-    "If you could send a message to this morning's version of yourself, what would it say?",
-    "What story did your day tell you about who you're becoming?",
-    "Describe a moment when you felt connected to something bigger than yourself today.",
-    "What did you learn about your needs, boundaries, or desires today?",
-    "Write about a choice you made today that felt aligned with your values.",
-    "What would you want to recreate from today? What would you do differently?",
-    "Describe the most peaceful moment of your day in vivid detail."
-  ],
-  "wellnessFacts": [
-    "Your body temperature naturally drops by 1-2 degrees before sleep, which is why a cool room (65-68°F) helps you fall asleep faster.",
-    "The blue light from screens suppresses melatonin production for up to 3 hours, which is why dimming lights 1-2 hours before bed improves sleep quality.",
-    "Deep breathing activates your parasympathetic nervous system, literally telling your body it's safe to rest and digest.",
-    "Writing down tomorrow's tasks for just 5 minutes before bed can help you fall asleep 9 minutes faster by clearing mental clutter.",
-    "Your brain clears toxins and consolidates memories during deep sleep, making quality rest essential for mental clarity.",
-    "Lavender scent can reduce cortisol levels by up to 23%, which is why aromatherapy is scientifically proven to aid relaxation.",
-    "Progressive muscle relaxation can lower your heart rate and blood pressure, preparing your body for restorative sleep.",
-    "Consistent sleep and wake times help regulate your circadian rhythm, making it easier to fall asleep naturally.",
-    "Gratitude practices before bed increase sleep quality by 25% and reduce the time it takes to fall asleep.",
-    "Gentle stretching or yoga releases physical tension and increases melatonin production naturally.",
-    "Reading fiction before bed reduces stress levels by up to 68% - more effective than listening to music or drinking tea.",
-    "The 4-7-8 breathing technique can help you fall asleep in under 2 minutes by slowing your heart rate and calming anxiety.",
-    "Journaling for 15 minutes before bed can improve sleep quality and reduce intrusive thoughts by 37%.",
-    "Herbal teas like chamomile contain apigenin, which binds to brain receptors to promote sleepiness and reduce insomnia.",
-    "Creating a consistent bedtime routine signals to your brain that it's time to sleep, reducing sleep onset time by up to 20 minutes."
-  ],
-  "mindClearingTechniques": [
-    {
-      "name": "4-7-8 Breathing",
-      "steps": ["Exhale completely through your mouth", "Close your mouth and inhale through your nose for 4 counts", "Hold your breath for 7 counts", "Exhale through your mouth for 8 counts", "Repeat this cycle 3-4 times", "Focus only on counting and breathing"]
-    },
-    {
-      "name": "Body Scan Meditation",
-      "steps": ["Lie comfortably and close your eyes", "Start with your toes - notice any sensations", "Slowly move your attention up through your feet, legs, torso", "Notice each body part without trying to change anything", "Continue to your arms, shoulders, neck, and head", "End by feeling your whole body relaxed and heavy"]
-    },
-    {
-      "name": "5-4-3-2-1 Grounding",
-      "steps": ["Name 5 things you can see in your room", "Notice 4 things you can touch (pillow, sheets, mattress)", "Listen for 3 things you can hear", "Find 2 scents you can smell", "Notice 1 thing you can taste", "This brings you fully into the present moment"]
-    },
-    {
-      "name": "Visualization Container",
-      "steps": ["Imagine a beautiful container - a box, balloon, or cloud", "Visualize placing all of today's worries inside", "See yourself sealing the container securely", "Tell yourself these concerns will wait safely until morning", "Place the container outside your bedroom door", "Feel the lightness of releasing these thoughts"]
-    },
-    {
-      "name": "Progressive Muscle Relaxation",
-      "steps": ["Start with your toes - tense them for 5 seconds, then release", "Move to your calves, thighs, buttocks - tense and release each", "Continue with your abdomen, chest, arms, hands", "Tense your shoulders, neck, and facial muscles, then release", "Notice the difference between tension and relaxation", "Let your whole body sink deeper into relaxation"]
-    },
-    {
-      "name": "Mindful Breathing Meditation",
-      "steps": ["Place one hand on your chest, one on your belly", "Breathe naturally and notice which hand moves more", "Gradually shift to deeper belly breathing", "Count breaths: in for 4, hold for 2, out for 6", "When thoughts arise, acknowledge them and return to counting", "Continue for 5-10 minutes until you feel calm"]
-    },
-    {
-      "name": "Thought Labeling",
-      "steps": ["Notice when worrying thoughts arise", "Gently label them: 'planning thought,' 'worry thought,' 'memory'", "Don't fight or judge the thoughts", "Simply acknowledge them and let them pass", "Return your attention to your breath", "Practice this gentle observation without attachment"]
-    },
-    {
-      "name": "Gratitude Breathing",
-      "steps": ["Inhale slowly for 4 counts", "As you exhale for 6 counts, think of something you're grateful for", "Next breath: inhale peace, exhale another gratitude", "Continue this pattern for 5-10 breaths", "Let gratitude fill your heart with warmth", "Notice how appreciation shifts your mental state"]
-    }
-  ],
-  "bedtimeRoutine": {
-    "title": "Your Ideal Bedtime Routine",
-    "timeframe": "60-90 minutes before sleep",
-    "steps": [
-      {
-        "time": "90 min before",
-        "activity": "Digital Sunset",
-        "description": "Put devices away or use blue light filters. Dim lights throughout your home."
-      },
-      {
-        "time": "60 min before", 
-        "activity": "Prepare Your Space",
-        "description": "Set room temperature to 65-68°F, prepare comfortable sleepwear, tidy your bedroom."
-      },
-      {
-        "time": "45 min before",
-        "activity": "Gentle Transition",
-        "description": "Take a warm bath or shower, practice gentle stretching, or sip herbal tea."
-      },
-      {
-        "time": "30 min before",
-        "activity": "Mindful Activities", 
-        "description": "Read, journal, meditate, or listen to calming music. Avoid stimulating content."
-      },
-      {
-        "time": "15 min before",
-        "activity": "Final Preparations",
-        "description": "Complete your hygiene routine, use this app for tonight's reflection."
-      },
-      {
-        "time": "Bedtime",
-        "activity": "Sleep Transition",
-        "description": "Practice your chosen mind-clearing technique, set intention for peaceful sleep."
-      }
-    ]
-  }
-};
+// Data arrays
+const quotes = [
+    "Sleep is the golden chain that ties health and our bodies together. - Thomas Dekker",
+    "Each night, when I go to sleep, I die. And the next morning, when I wake up, I'm reborn. - Mahatma Gandhi",
+    "The best bridge between despair and hope is a good night's sleep. - E. Joseph Cossman", 
+    "A well spent day brings happy sleep. - Leonardo da Vinci",
+    "There is more refreshment and stimulation in a nap, even of the briefest, than in all the alcohol ever distilled. - Edward Lucas",
+    "Sleep is the cousin of death, but more importantly, it's the sibling of peace. - Unknown",
+    "To achieve the impossible dream, try going to sleep. - Joan Klempner",
+    "Sleep is an investment in the energy you need to be effective tomorrow. - Tom Roth",
+    "The night is the hardest time to be alive and 4am knows all my secrets. - Poppy Z. Brite"
+];
 
-// Global variables for tracking used content to ensure variety
-let usedQuoteIndices = [];
-let usedPromptIndices = [];
-let usedWellnessIndices = [];
-let usedTechniqueIndices = [];
+const journalPrompts = [
+    "What emotion did I experience most intensely today, and where did I feel it in my body?",
+    "If today was a color, what would it be and why?",
+    "What did I learn about myself today that I didn't know yesterday?",
+    "What moment today made me feel most like 'me'?",
+    "What would I want to tell my younger self about today's experiences?",
+    "What pattern in my thinking did I notice today?",
+    "What did I do today that required courage, even if it was small?",
+    "How did I show kindness to myself today?",
+    "What question is my heart asking me right now?",
+    "What would I do differently if I lived today again?",
+    "What energy am I carrying from today that I want to release?",
+    "What did I notice about the world around me today that I usually miss?",
+    "If I could send one message to someone I care about right now, what would it be?",
+    "What part of today do I want to remember forever?",
+    "What limiting belief am I ready to let go of tonight?",
+    "What new perspective did I gain today?",
+    "How did I step outside my comfort zone today?",
+    "What would happen if I trusted myself more tomorrow?",
+    "What did today teach me about what truly matters to me?",
+    "What story am I telling myself about today, and is it helping or hurting me?"
+];
 
-// Utility function to get random unused index
-function getRandomUnusedIndex(arrayLength, usedIndices) {
-    // If all items have been used, reset the used array
-    if (usedIndices.length >= arrayLength) {
-        usedIndices.length = 0;
+const wellnessFacts = [
+    "Your brain produces a waste-clearing system during sleep called the glymphatic system, which removes toxins that build up while you're awake.",
+    "The ideal bedroom temperature for sleep is between 60-67°F (15-19°C) because your body naturally cools down as you prepare to sleep.",
+    "Blue light from screens can suppress melatonin production for up to 3 hours, which is why it's recommended to avoid screens before bed.",
+    "During REM sleep, your brain consolidates memories and processes emotions, making dreams an important part of mental health.",
+    "The 4-7-8 breathing technique activates your parasympathetic nervous system, naturally preparing your body for rest.",
+    "Progressive muscle relaxation can reduce cortisol levels by up to 25%, significantly improving sleep quality.",
+    "Writing down worries before bed can reduce the time it takes to fall asleep by clearing mental clutter.",
+    "Your circadian rhythm is influenced by light exposure, so dimming lights 1-2 hours before bed helps signal sleep time.",
+    "Lavender scent can slow down heart rate and lower blood pressure, creating optimal conditions for sleep.",
+    "The body's natural sleep hormone, melatonin, typically starts rising around 9 PM in preparation for sleep.",
+    "Cognitive shuffling works by engaging the same random thought patterns your brain naturally uses when falling asleep.",
+    "Deep breathing exercises can lower your heart rate by 10-20% within just 2 minutes of practice."
+];
+
+const mindClearingTechniques = [
+    {
+        name: "4-7-8 Breathing",
+        description: "A powerful breathing pattern that naturally calms the nervous system",
+        steps: [
+            "Inhale through your nose for 4 counts",
+            "Hold your breath for 7 counts", 
+            "Exhale through your mouth for 8 counts",
+            "Repeat 3-4 cycles"
+        ]
+    },
+    {
+        name: "Progressive Muscle Relaxation",
+        description: "Systematically tense and release muscle groups to release physical tension",
+        steps: [
+            "Start with your toes, tense for 5 seconds then release",
+            "Move to your calves, tense and release",
+            "Continue up through thighs, abdomen, hands, arms, shoulders",
+            "Finish with face muscles, then feel your whole body relaxed"
+        ]
+    },
+    {
+        name: "Cognitive Shuffling",
+        description: "Distract your busy mind with random, non-stimulating thoughts",
+        steps: [
+            "Choose a simple, neutral word (like 'bedtime')",
+            "For each letter, think of random objects starting with that letter",
+            "Don't try to connect the objects, keep them random",
+            "Let your mind drift naturally as thoughts become scattered"
+        ]
+    },
+    {
+        name: "Body Scan Meditation", 
+        description: "Bring awareness to each part of your body to release tension",
+        steps: [
+            "Start by noticing your toes and feet",
+            "Slowly move attention up through legs, torso, arms",
+            "Notice any sensations without judgment",
+            "End by feeling your whole body relaxed and heavy"
+        ]
     }
-    
-    let randomIndex;
-    do {
-        randomIndex = Math.floor(Math.random() * arrayLength);
-    } while (usedIndices.includes(randomIndex));
-    
-    usedIndices.push(randomIndex);
-    return randomIndex;
+];
+
+const bedtimeRoutine = [
+    "Dim the lights throughout the house",
+    "Put electronic devices away or on do-not-disturb mode", 
+    "Brew a cup of herbal tea (chamomile, lavender, or passionflower)",
+    "Write in your evening journal",
+    "Practice gentle stretching or yoga",
+    "Read a calming book for 10-15 minutes",
+    "Do a brief meditation or breathing exercise",
+    "Set out clothes and prepare for tomorrow",
+    "Ensure bedroom is cool, dark, and quiet",
+    "Practice gratitude or positive affirmations"
+];
+
+// Global variables
+let breathingTimer = null;
+let breathingActive = false;
+
+// Current indices to track what's been shown
+let currentQuoteIndex = 0;
+let currentPromptIndex = 0;
+let currentFactIndex = 0;
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+});
+
+function initializeApp() {
+    setCurrentDate();
+    displayRandomQuote();
+    displayRandomPrompt();
+    displayRandomWellnessFact();
+    updateTechniqueContent(0);
+    initializeBedtimeRoutine();
+    setupEventListeners();
 }
 
-// Function to format current date
-function formatCurrentDate() {
+function setCurrentDate() {
+    const dateElement = document.getElementById('current-date');
     const now = new Date();
     const options = { 
         weekday: 'long', 
@@ -231,42 +140,70 @@ function formatCurrentDate() {
         month: 'long', 
         day: 'numeric' 
     };
-    return now.toLocaleDateString('en-US', options);
+    dateElement.textContent = now.toLocaleDateString('en-US', options);
 }
 
-// Function to load random quote
-function loadQuote() {
-    const quoteIndex = getRandomUnusedIndex(appData.quotes.length, usedQuoteIndices);
-    const quote = appData.quotes[quoteIndex];
+function setupEventListeners() {
+    // Quote button
+    document.getElementById('new-quote-btn').onclick = function() {
+        displayRandomQuote();
+    };
     
-    document.getElementById('quoteText').textContent = quote.text;
-    document.getElementById('quoteAuthor').textContent = quote.author;
+    // Prompt button
+    document.getElementById('new-prompt-btn').onclick = function() {
+        displayRandomPrompt();
+    };
+    
+    // Tip button
+    document.getElementById('new-tip-btn').onclick = function() {
+        displayRandomWellnessFact();
+    };
+    
+    // Technique selector
+    document.getElementById('technique-select').onchange = function(e) {
+        updateTechniqueContent(parseInt(e.target.value));
+    };
+    
+    // Breathing buttons
+    document.getElementById('start-breathing').onclick = function() {
+        startBreathingExercise();
+    };
+    
+    document.getElementById('stop-breathing').onclick = function() {
+        stopBreathingExercise();
+    };
 }
 
-// Function to load random journal prompt
-function loadJournalPrompt() {
-    const promptIndex = getRandomUnusedIndex(appData.journalPrompts.length, usedPromptIndices);
-    const prompt = appData.journalPrompts[promptIndex];
-    
-    document.getElementById('promptText').textContent = prompt;
+function getRandomIndex(arrayLength, currentIndex) {
+    let newIndex;
+    do {
+        newIndex = Math.floor(Math.random() * arrayLength);
+    } while (newIndex === currentIndex && arrayLength > 1);
+    return newIndex;
 }
 
-// Function to load random wellness fact
-function loadWellnessFact() {
-    const wellnessIndex = getRandomUnusedIndex(appData.wellnessFacts.length, usedWellnessIndices);
-    const fact = appData.wellnessFacts[wellnessIndex];
-    
-    document.getElementById('wellnessText').textContent = fact;
+function displayRandomQuote() {
+    currentQuoteIndex = getRandomIndex(quotes.length, currentQuoteIndex);
+    document.getElementById('calming-quote').textContent = quotes[currentQuoteIndex];
 }
 
-// Function to load random mind-clearing technique
-function loadTechnique() {
-    const techniqueIndex = getRandomUnusedIndex(appData.mindClearingTechniques.length, usedTechniqueIndices);
-    const technique = appData.mindClearingTechniques[techniqueIndex];
+function displayRandomPrompt() {
+    currentPromptIndex = getRandomIndex(journalPrompts.length, currentPromptIndex);
+    document.getElementById('journal-prompt').textContent = journalPrompts[currentPromptIndex];
+}
+
+function displayRandomWellnessFact() {
+    currentFactIndex = getRandomIndex(wellnessFacts.length, currentFactIndex);
+    document.getElementById('wellness-fact').textContent = wellnessFacts[currentFactIndex];
+}
+
+function updateTechniqueContent(index) {
+    const technique = mindClearingTechniques[index];
     
-    document.getElementById('techniqueName').textContent = technique.name;
+    document.getElementById('technique-name').textContent = technique.name;
+    document.getElementById('technique-description').textContent = technique.description;
     
-    const stepsList = document.getElementById('techniqueSteps');
+    const stepsList = document.querySelector('#technique-steps ol');
     stepsList.innerHTML = '';
     
     technique.steps.forEach(step => {
@@ -274,171 +211,150 @@ function loadTechnique() {
         li.textContent = step;
         stepsList.appendChild(li);
     });
+    
+    // Show breathing timer only for 4-7-8 breathing
+    const breathingTimer = document.getElementById('breathing-timer');
+    if (index === 0) {
+        breathingTimer.style.display = 'block';
+    } else {
+        breathingTimer.style.display = 'none';
+        stopBreathingExercise();
+    }
 }
 
-// Function to load bedtime routine
-function loadBedtimeRoutine() {
-    const routine = appData.bedtimeRoutine;
+function startBreathingExercise() {
+    if (breathingActive) return;
     
-    document.getElementById('routineTimeframe').textContent = routine.timeframe;
+    breathingActive = true;
+    document.getElementById('start-breathing').style.display = 'none';
+    document.getElementById('stop-breathing').style.display = 'inline-block';
     
-    const stepsContainer = document.getElementById('routineSteps');
-    stepsContainer.innerHTML = '';
+    const timerCircle = document.querySelector('.timer-circle');
+    const timerText = document.getElementById('timer-text');
+    const timerCount = document.getElementById('timer-count');
     
-    routine.steps.forEach(step => {
-        const stepDiv = document.createElement('div');
-        stepDiv.className = 'routine-step';
+    let phase = 'inhale';
+    let count = 4;
+    let cycle = 0;
+    
+    function updateTimer() {
+        if (!breathingActive) return;
         
-        stepDiv.innerHTML = `
-            <div class="routine-step-time">${step.time}</div>
-            <div class="routine-step-content">
-                <div class="routine-step-activity">${step.activity}</div>
-                <div class="routine-step-description">${step.description}</div>
-            </div>
-        `;
-        
-        stepsContainer.appendChild(stepDiv);
-    });
-}
-
-// Function to refresh all content with smooth animation
-function refreshContent() {
-    console.log('Refreshing content...');
-    
-    const refreshBtn = document.getElementById('refreshBtn');
-    const sections = document.querySelectorAll('.quote-section, .journal-section, .wellness-section, .technique-section');
-    
-    // Disable button temporarily
-    refreshBtn.disabled = true;
-    refreshBtn.textContent = '✨ Refreshing...';
-    
-    // Add fade-out effect
-    sections.forEach(section => {
-        section.style.opacity = '0.5';
-        section.style.transform = 'translateY(10px)';
-    });
-    
-    setTimeout(() => {
-        // Load new content
-        loadQuote();
-        loadJournalPrompt();
-        loadWellnessFact();
-        loadTechnique();
-        
-        // Clear journal input
-        const journalInput = document.getElementById('journalInput');
-        if (journalInput) {
-            journalInput.value = '';
+        if (phase === 'inhale') {
+            timerText.textContent = 'Breathe In';
+            timerCircle.className = 'timer-circle breathing-in';
+            count = 4;
+        } else if (phase === 'hold') {
+            timerText.textContent = 'Hold';
+            timerCircle.className = 'timer-circle';
+            count = 7;
+        } else if (phase === 'exhale') {
+            timerText.textContent = 'Breathe Out';
+            timerCircle.className = 'timer-circle breathing-out';
+            count = 8;
         }
         
-        // Restore sections with fade-in
-        setTimeout(() => {
-            sections.forEach(section => {
-                section.style.opacity = '1';
-                section.style.transform = 'translateY(0)';
-            });
+        timerCount.textContent = count;
+        
+        const interval = setInterval(() => {
+            if (!breathingActive) {
+                clearInterval(interval);
+                return;
+            }
             
-            // Re-enable button
-            refreshBtn.disabled = false;
-            refreshBtn.innerHTML = '<span>✨</span> Refresh Tonight\'s Content';
+            count--;
+            timerCount.textContent = count;
             
-            console.log('Content refreshed successfully!');
-            
-            // Smooth scroll to top
-            window.scrollTo({ 
-                top: 0, 
-                behavior: 'smooth' 
-            });
-        }, 100);
-    }, 300);
+            if (count <= 0) {
+                clearInterval(interval);
+                
+                if (phase === 'inhale') {
+                    phase = 'hold';
+                    setTimeout(updateTimer, 100);
+                } else if (phase === 'hold') {
+                    phase = 'exhale';
+                    setTimeout(updateTimer, 100);
+                } else if (phase === 'exhale') {
+                    cycle++;
+                    if (cycle < 4) {
+                        phase = 'inhale';
+                        setTimeout(updateTimer, 1000);
+                    } else {
+                        // Exercise complete
+                        timerText.textContent = 'Complete!';
+                        timerCount.textContent = '✓';
+                        timerCircle.className = 'timer-circle';
+                        setTimeout(() => {
+                            stopBreathingExercise();
+                        }, 3000);
+                    }
+                }
+            }
+        }, 1000);
+    }
+    
+    updateTimer();
 }
 
-// Function to initialize the app
-function initializeApp() {
-    console.log('Initializing Nightly Mindful Wellness App...');
+function stopBreathingExercise() {
+    breathingActive = false;
     
-    // Set current date
-    const dateElement = document.getElementById('currentDate');
-    if (dateElement) {
-        dateElement.textContent = formatCurrentDate();
-    }
+    document.getElementById('start-breathing').style.display = 'inline-block';
+    document.getElementById('stop-breathing').style.display = 'none';
     
-    // Load initial content
-    loadQuote();
-    loadJournalPrompt();
-    loadWellnessFact();
-    loadTechnique();
-    loadBedtimeRoutine();
+    const timerCircle = document.querySelector('.timer-circle');
+    const timerText = document.getElementById('timer-text');
+    const timerCount = document.getElementById('timer-count');
     
-    // Set up refresh button with proper event handling
-    const refreshBtn = document.getElementById('refreshBtn');
-    if (refreshBtn) {
-        // Remove any existing event listeners
-        refreshBtn.replaceWith(refreshBtn.cloneNode(true));
-        const newRefreshBtn = document.getElementById('refreshBtn');
+    timerText.textContent = 'Breathe In';
+    timerCount.textContent = '4';
+    timerCircle.className = 'timer-circle';
+}
+
+function initializeBedtimeRoutine() {
+    const checklistContainer = document.getElementById('routine-checklist');
+    const totalCount = document.getElementById('total-count');
+    
+    totalCount.textContent = bedtimeRoutine.length;
+    
+    bedtimeRoutine.forEach((item, index) => {
+        const routineItem = document.createElement('div');
+        routineItem.className = 'routine-item';
         
-        newRefreshBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            refreshContent();
-        });
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'routine-checkbox';
+        checkbox.id = `routine-${index}`;
+        checkbox.onchange = updateRoutineProgress;
         
-        console.log('Refresh button event listener attached');
-    }
+        const label = document.createElement('label');
+        label.htmlFor = `routine-${index}`;
+        label.className = 'routine-text';
+        label.textContent = item;
+        
+        routineItem.appendChild(checkbox);
+        routineItem.appendChild(label);
+        checklistContainer.appendChild(routineItem);
+    });
+}
+
+function updateRoutineProgress() {
+    const checkboxes = document.querySelectorAll('.routine-checkbox');
+    const completedCount = document.getElementById('completed-count');
+    const progressFill = document.getElementById('progress-fill');
     
-    // Auto-focus journal textarea when user clicks in that section
-    const journalSection = document.querySelector('.journal-section');
-    const journalTextarea = document.getElementById('journalInput');
-    
-    if (journalSection && journalTextarea) {
-        journalSection.addEventListener('click', (e) => {
-            if (e.target !== journalTextarea && !journalTextarea.contains(e.target)) {
-                setTimeout(() => journalTextarea.focus(), 100);
-            }
-        });
-    }
-    
-    // Add smooth transitions
-    const contentSections = document.querySelectorAll('.content-section');
-    contentSections.forEach(section => {
-        section.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    let completed = 0;
+    checkboxes.forEach((checkbox) => {
+        const routineItem = checkbox.parentElement;
+        if (checkbox.checked) {
+            completed++;
+            routineItem.classList.add('completed');
+        } else {
+            routineItem.classList.remove('completed');
+        }
     });
     
-    console.log('Nightly Mindful Wellness App initialized successfully! 🌙✨');
+    completedCount.textContent = completed;
+    const percentage = (completed / bedtimeRoutine.length) * 100;
+    progressFill.style.width = `${percentage}%`;
 }
-
-// Add button click animation
-document.addEventListener('click', (e) => {
-    if (e.target.matches('.btn, button')) {
-        const btn = e.target;
-        btn.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            btn.style.transform = '';
-        }, 150);
-    }
-});
-
-// Prevent accidental refresh with Ctrl+R
-window.addEventListener('beforeunload', (e) => {
-    const journalContent = document.getElementById('journalInput')?.value.trim();
-    if (journalContent && journalContent.length > 10) {
-        e.preventDefault();
-        e.returnValue = 'Your journal entry will be lost. Use the refresh button to generate new content.';
-        return e.returnValue;
-    }
-});
-
-// Initialize the app when the DOM is fully loaded
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeApp);
-} else {
-    initializeApp();
-}
-
-// Export functions for potential external use
-window.WellnessApp = {
-    refreshContent,
-    loadQuote,
-    loadJournalPrompt,
-    loadWellnessFact,
-    loadTechnique
-};
